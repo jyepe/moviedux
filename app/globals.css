@@ -1,20 +1,34 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
+  /* Default to Light Mode (Clean, Script-like) */
+  --background: #fdfdfd;
   --foreground: #171717;
+
+  /* Cinema Theme Colors */
+  --movie-red: #e50914;    /* Theater Curtain Red */
+  --movie-gold: #f5c518;   /* Popcorn/Award Gold */
+  --movie-dark: #121212;   /* Theater Black */
+  --movie-slate: #232323;  /* Dark Gray for cards/sections */
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  
+  --color-movie-red: var(--movie-red);
+  --color-movie-gold: var(--movie-gold);
+  --color-movie-dark: var(--movie-dark);
+  --color-movie-slate: var(--movie-slate);
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
+    /* Dark Mode (The "Theater Experience") */
+    --background: #121212;
     --foreground: #ededed;
   }
 }
@@ -22,5 +36,5 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
 }

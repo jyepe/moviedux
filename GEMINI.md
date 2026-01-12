@@ -5,12 +5,13 @@
 **moviedux** is a web application built with the modern Next.js 16 framework, utilizing the App Router architecture. It is designed to be a movie-related application (implied by the name). The project is set up with TypeScript for type safety and Tailwind CSS v4 for styling.
 
 ### Key Technologies
-*   **Framework:** Next.js 16.1.1 (App Router)
-*   **UI Library:** React 19.2.3
-*   **Language:** TypeScript
-*   **Styling:** Tailwind CSS v4
-*   **Fonts:** `next/font` (Geist Sans, Geist Mono)
-*   **Linting:** ESLint
+
+* **Framework:** Next.js 16.1.1 (App Router)
+* **UI Library:** React 19.2.3
+* **Language:** TypeScript
+* **Styling:** Tailwind CSS v4
+* **Fonts:** `next/font` (Geist Sans, Geist Mono)
+* **Linting:** ESLint
 
 ## Building and Running
 
@@ -18,25 +19,29 @@ The project uses `npm` for dependency management and script execution.
 
 ### Key Commands
 
-*   **Development Server:**
+* **Development Server:**
+
     ```bash
     npm run dev
     ```
     Starts the application in development mode at `http://localhost:3000`.
 
 *   **Production Build:**
+
     ```bash
     npm run build
     ```
+
     Compiles the application for production deployment.
 
 *   **Start Production Server:**
     ```bash
     npm run start
     ```
+
     Runs the built application in production mode.
 
-*   **Linting:**
+* **Linting:**
     ```bash
     npm run lint
     ```

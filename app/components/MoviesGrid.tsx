@@ -23,9 +23,10 @@ export default function MoviesGrid() {
         placeholder="Search for a movie..."
         value={searchTerm}
         onChange={(e) => setSearchTerm(e.target.value)}
-        className="w-full p-4 mb-16 bg-white text-black rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-movie-gold focus:border-transparent transition-all duration-300 shadow-md placeholder-gray-500"
+        className="search-input"
       />
-      <div className="w-full mt-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+      
+      <div className="movies-grid">
         {filteredMovies.map((movie) => (
           <MovieCard key={movie.id} movie={movie} />
         ))}

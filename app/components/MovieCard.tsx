@@ -21,7 +21,7 @@ export default function MovieCard({ movie }: { movie: Movie }) {
         key={movie.id}
         className="bg-movie-slate text-white rounded-lg shadow-lg overflow-hidden hover:scale-105 transition-transform duration-300 flex flex-col"
       >
-        <div className="relative aspect-[2/3] w-full bg-gray-800">
+        <div className="relative aspect-2/3 w-full bg-gray-800">
           <Image
             src={`/images/${movie.image}`}
             alt={movie.title}
@@ -31,7 +31,7 @@ export default function MovieCard({ movie }: { movie: Movie }) {
             onError={handleImageError}
           />
         </div>
-        <div className="p-4 flex flex-col flex-grow items-center text-center">
+        <div className="p-4 flex flex-col grow items-center text-center">
           <h2
             className="text-lg font-bold mb-1 truncate w-full"
             title={movie.title}

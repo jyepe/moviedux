@@ -1,9 +1,11 @@
 "use client";
 import { useState, useEffect } from "react";
+import MovieCard from "./MovieCard";
+import type { Movie } from "../types/movies";
 
 export default function MoviesGrid() {
 
-    const [movies, setMovies] = useState([]);
+    const [movies, setMovies] = useState<Movie[]>([]);
 
     useEffect(() => {
         fetch("movies.json")
@@ -14,8 +16,12 @@ export default function MoviesGrid() {
         
 
     return (
-        <div className="w-full">
-            <h1 className="text-3xl font-bold text-center mb-6">{movies.length} movies found</h1>
+        <div className="w-[60%] mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 justify-center">
+            {
+                movies.map(movie => (
+                    <MovieCard key={movie.id} movie={movie} />
+                ))
+            }
         </div>
     )
 }

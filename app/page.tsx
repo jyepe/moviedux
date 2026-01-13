@@ -3,18 +3,10 @@ import Footer from "./components/Footer";
 import Header from "./components/Header";
 import MoviesGrid from "./components/MoviesGrid";
 import Link from "next/link";
-import { useState, useEffect } from "react";
-import { Movie } from "./types/movies";
+import { useMovies } from "./context/MovieContext";
 
 export default function Home() {
-  const [movies, setMovies] = useState<Movie[]>([]);
-
-  useEffect(() => {
-    fetch("movies.json")
-      .then((response) => response.json())
-      .then((data) => setMovies(data))
-      .catch((error) => console.error("Error fetching movies:", error));
-  }, []);
+  const { movies } = useMovies();
 
   return (
     <div className="App">

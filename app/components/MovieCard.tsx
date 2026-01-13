@@ -1,7 +1,10 @@
 import Image from "next/image";
 import type { Movie } from "../types/movies";
+import { useWatchlist } from "../context/WatchlistContext";
 
 export default function MovieCard({ movie }: { movie: Movie }) {
+    const { watchlist, toggleWatchlist } = useWatchlist();
+    const isWatchlisted = watchlist.includes(movie.id);
 
     const handleImageError = (e: unknown) => {
         if (e instanceof Event && "target" in e && e.target instanceof HTMLImageElement) {
@@ -38,11 +41,19 @@ export default function MovieCard({ movie }: { movie: Movie }) {
           >
             {movie.title}
           </h2>
-          <p className="text-sm text-gray-400 capitalize mb-3">{movie.genre}</p>
-          <div className="flex items-center gap-1 mt-auto">
-            <span className="text-movie-gold text-lg">★</span>
-            <span className={`font-medium ${getRatingColor(movie.rating)}`}>{movie.rating}</span>
+          <div className="flex items-center gap-2">
+            <p className="text-sm text-gray-400 capitalize">{movie.genre}</p>
+            <div className="flex items-center gap-1">
+                <span className="text-movie-gold text-lg">★</span>
+                <span className={`font-medium ${getRatingColor(movie.rating)}`}>{movie.rating}</span>
+            </div>
           </div>
+          <label className="switch">
+            <input type="checkbox" checked={isWatchlisted} onChange={() => toggleWatchlist(movie.id)} />
+            <span className="slider">
+              <span className="slider-label">{isWatchlisted ? "Remove from Watchlist" : "Add to Watchlist"}</span>
+            </span>
+          </label>
         </div>
       </div>
     );

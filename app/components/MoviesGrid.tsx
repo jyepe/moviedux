@@ -1,20 +1,14 @@
-"use client";
-import { useState, useEffect } from "react";
+
+import { useState } from "react";
 import MovieCard from "./MovieCard";
 import type { Movie } from "../types/movies";
 
-export default function MoviesGrid() {
-  const [movies, setMovies] = useState<Movie[]>([]);
+export default function MoviesGrid({ movies, watchlist }: { movies: Movie[], watchlist: number[] }) {
   const [searchTerm, setSearchTerm] = useState("");
   const [genre, setGenre] = useState("All");
   const [rating, setRating] = useState("All");
 
-  useEffect(() => {
-    fetch("movies.json")
-      .then((response) => response.json())
-      .then((data) => setMovies(data))
-      .catch((error) => console.error("Error fetching movies:", error));
-  }, []);
+  
 
   const matchesGenre = (movie: Movie, genre: string) => {
     if (genre === "All") return true;

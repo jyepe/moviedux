@@ -6,6 +6,8 @@ import type { Movie } from "../types/movies";
 export default function MoviesGrid() {
   const [movies, setMovies] = useState<Movie[]>([]);
   const [searchTerm, setSearchTerm] = useState("");
+  const [genre, setGenre] = useState("All");
+  const [rating, setRating] = useState("All");
 
   useEffect(() => {
     fetch("movies.json")

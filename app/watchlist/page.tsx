@@ -1,9 +1,10 @@
+"use client";
 import Footer from "../components/Footer";
 import Header from "../components/Header";
 import Watchlist from "../components/Watchlist";
 import Link from "next/link";
 
-export default function WatchlistPage({ watchlist }: { watchlist: number[] }) {
+export default function WatchlistPage() {
   return (
     <div className="App">
       <div className="container">
@@ -19,7 +20,7 @@ export default function WatchlistPage({ watchlist }: { watchlist: number[] }) {
           </ul>
         </nav>
 
-        <Watchlist watchlist={watchlist} />
+        <Watchlist />
       </div>
 
       <Footer />

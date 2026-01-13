@@ -8,7 +8,6 @@ import { Movie } from "./types/movies";
 
 export default function Home() {
   const [movies, setMovies] = useState<Movie[]>([]);
-  const [watchlist, setWatchlist] = useState<number[]>([]);
 
   useEffect(() => {
     fetch("movies.json")
@@ -16,14 +15,6 @@ export default function Home() {
       .then((data) => setMovies(data))
       .catch((error) => console.error("Error fetching movies:", error));
   }, []);
-
-  const toggleWatchlist = (movieId: number) => {
-    if (watchlist.includes(movieId)) {
-      setWatchlist(watchlist.filter((id) => id !== movieId));
-    } else {
-      setWatchlist([...watchlist, movieId]);
-    }
-  }
 
   return (
     <div className="App">
@@ -40,7 +31,7 @@ export default function Home() {
           </ul>
         </nav>
 
-        <MoviesGrid movies={movies} watchlist={watchlist} />
+        <MoviesGrid movies={movies} />
       </div>
 
       <Footer />

@@ -2,8 +2,10 @@
 import { useState } from "react";
 import MovieCard from "./MovieCard";
 import type { Movie } from "../types/movies";
+import { useWatchlist } from "../context/WatchlistContext";
 
-export default function MoviesGrid({ movies, watchlist }: { movies: Movie[], watchlist: number[] }) {
+export default function MoviesGrid({ movies }: { movies: Movie[] }) {
+  const { watchlist } = useWatchlist();
   const [searchTerm, setSearchTerm] = useState("");
   const [genre, setGenre] = useState("All");
   const [rating, setRating] = useState("All");
